@@ -1,5 +1,6 @@
 print("hi")
 
+
 class Article:
     def __init__(self):
         self._id = None
@@ -17,6 +18,7 @@ class Article:
     def view(self):
         print(f"<h1>{self._title}</h1><p>{self._content}</p>")
 
+
 article1 = Article()
 article2 = Article()
 
@@ -26,13 +28,16 @@ article1.id = 2
 print(article2.id)
 print(article1.id)
 
+
 class Animal:
     def breath(self):
         print("breath 1")
 
+
 class Mammal(Animal):
     def __init__(self):
         self._tail = True
+
 
 class Cat(Mammal):
     def mew(self):
@@ -41,9 +46,11 @@ class Cat(Mammal):
     def breath(self):
         print("breath 2")
 
+
 class Dog(Mammal):
     def woof(self):
         print("woof")
+
 
 for animal in (Cat(), Dog()):
     animal.breath()
@@ -53,8 +60,10 @@ class Wheels:
     def run(self):
         print("Колеса крутятся")
 
+
 class Engine:
     pass
+
 
 class Car:
     def __init__(self, model):
@@ -66,8 +75,10 @@ class Car:
     def wheels(self):
         return self._wheels
 
+
 car = Car("x5")
 car.wheels.run()
+
 
 class MathOperation:
     PI = 3.14
@@ -76,9 +87,11 @@ class MathOperation:
     def circle_length(radius):
         return 2 * radius * MathOperation.PI
 
+
 class Logger:
     WARNING = 1
     INFO = 2
     ERROR = 3
+
 
 print(Logger.ERROR)
