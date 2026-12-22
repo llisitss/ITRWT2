@@ -1,16 +1,18 @@
-from os import pread
+from abc import ABC, abstractmethod
 
 from app.main.my_class import MyClass as MyClass1
-from abc import ABC, abstractmethod
+
 
 class ParentClass:
     def __init__(self):
         print("Конструктор класса ParentClass")
 
+
 class ChildClass(ParentClass):
     def __init__(self):
         super().__init__()
         print("Конструктор класса ChildClass")
+
 
 class MyAbstractClass(ABC):
     @abstractmethod
@@ -19,6 +21,7 @@ class MyAbstractClass(ABC):
 
     def print_value(self):
         print(self.get_value())
+
 
 class MyChildClass(MyAbstractClass):
     def __init__(self):
@@ -38,9 +41,10 @@ class MyChildClass(MyAbstractClass):
     def get_value(self):
         return "MyChildClass"
 
+
 obj = MyChildClass()
 obj.print_value()
-print(obj.get_value1(123,123))
+print(obj.get_value1(123, 123))
 
 
 try:
@@ -58,8 +62,8 @@ class CarTemplate(ABC):
         pass
 
     @abstractmethod
-    def get_name(self):
-        ...
+    def get_name(self): ...
+
 
 class AudiCar(CarTemplate):
     def get_id(self):
@@ -67,6 +71,7 @@ class AudiCar(CarTemplate):
 
     def get_name(self):
         return "Audi"
+
 
 audi = AudiCar()
 print(audi.get_id(), audi.get_name())
