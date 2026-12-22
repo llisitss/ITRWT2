@@ -3,6 +3,7 @@ from dataclasses import dataclass
 from blog.uuid import UUID
 from blog.person.name import Name
 
+
 @dataclass
 class User:
     uuid: UUID

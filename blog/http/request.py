@@ -6,7 +6,7 @@ from blog.exceptions import HttpException
 
 
 class Request:
-    def __init__(self, environ: dict[str, Any]):
+    def __init__(self, environ: dict[str, Any]) -> None:
         self._environ = environ
         self._body: bytes | None = None
 
@@ -55,7 +55,7 @@ class Request:
 
         return data
 
-    def json_body_field(self, field: str) -> Any:
+    def json_body_field(self, field: str, expected_type: type = str) -> Any:
         data = self.json_body()
 
         if field not in data:
@@ -64,6 +64,9 @@ class Request:
         value = data[field]
         if value is None or (isinstance(value, str) and not value.strip()):
             raise HttpException(f"Empty field: {field}")
+
+        if not isinstance(value, expected_type):
+            raise HttpException(f"Field should be {expected_type.__name__}: {field}")
 
         return value
 
