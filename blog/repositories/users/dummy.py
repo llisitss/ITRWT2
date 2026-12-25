@@ -4,6 +4,7 @@ from blog.uuid import UUID
 from blog.person.name import Name
 from blog.repositories.users.interface import UsersRepository
 
+
 class DummyUsersRepository(UsersRepository):
     def save(self, user: User) -> None:
         pass

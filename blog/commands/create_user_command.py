@@ -5,6 +5,7 @@ from blog.user import User
 from blog.uuid import UUID
 from blog.person.name import Name
 
+
 class CreateUserCommand:
     def __init__(self, users_repository: UsersRepository) -> None:
         self._users_repository = users_repository
@@ -19,7 +20,7 @@ class CreateUserCommand:
             User(
                 UUID.random(),
                 username,
-                Name(arguments.get("first_name"), arguments.get("last_name"))
+                Name(arguments.get("first_name"), arguments.get("last_name")),
             )
         )
 

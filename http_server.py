@@ -13,13 +13,10 @@ from bootstrap import build_container
 container = build_container()
 
 routes: dict[str, dict[str, type[Action]]] = {
-    "GET": {
-        "/users/show": FindByUsername
-    },
-    "POST": {
-        "/users/create": CreateUser
-    }
+    "GET": {"/users/show": FindByUsername},
+    "POST": {"/users/create": CreateUser},
 }
+
 
 def application(environ: WSGIEnvironment, start_response: StartResponse) -> Iterable[bytes]:
     request = Request(environ)
@@ -40,6 +37,7 @@ def application(environ: WSGIEnvironment, start_response: StartResponse) -> Iter
         return ErrorResponse(str(error), status=500).send(start_response)
 
     return response.send(start_response)
+
 
 if __name__ == "__main__":
     with make_server("0.0.0.0", 8000, application) as server:
