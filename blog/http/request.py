@@ -2,7 +2,7 @@ import json
 from typing import Any
 from urllib.parse import parse_qs
 
-from blog.exceptions import HttpException
+from blog.exceptions import HttpException, JsonFieldValidationException
 
 
 class Request:
@@ -63,8 +63,14 @@ class Request:
 
         value = data[field]
         if value is None or (isinstance(value, str) and not value.strip()):
-            raise HttpException(f"Empty field: {field}")
+            raise JsonFieldValidationException(f"Empty field: {field}")
 
+        return value
+
+    def json_body_string(self, field: str) -> str:
+        value = self.json_body_field(field)
+        if not isinstance(value, str):
+            raise JsonFieldValidationException(f"Field must be a string: {field}")
         return value
 
     def _read_body(self) -> bytes:

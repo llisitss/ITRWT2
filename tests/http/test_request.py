@@ -27,3 +27,18 @@ def test_it_throw_when_query_param_is_empty() -> None:
 def test_it_throw_when_query_param_is_absent() -> None:
     with pytest.raises(HttpException, match="No such query param in the request: username"):
         make_request().query("username")
+
+
+@pytest.mark.parametrize("value", [123, True, ["value"]])
+def test_it_rejects_non_string_json_field(value: object) -> None:
+    request = make_request(body={"password": value})
+
+    with pytest.raises(HttpException, match="Field must be a string: password"):
+        request.json_body_string("password")
+
+
+def test_it_rejects_empty_json_field() -> None:
+    request = make_request(body={"password": ""})
+
+    with pytest.raises(HttpException, match="Empty field: password"):
+        request.json_body_string("password")
